@@ -1,7 +1,0 @@
-link_directories(${CHOREONOID_LIBRARY_DIRS})
-add_executable(CollisionCheckerComp CollisionChecker.cpp CollisionCheckerComp.cpp)
-set_property(TARGET CollisionCheckerComp PROPERTY CXX_STANDARD ${CHOREONOID_CXX_STANDARD})
-target_include_directories(CollisionCheckerComp PRIVATE ${catkin_INCLUDE_DIRS} ${CHOREONOID_INCLUDE_DIRS})
-target_link_libraries(CollisionCheckerComp ${catkin_LIBRARIES} ${CHOREONOID_BODY_LIBRARIES})
-add_dependencies(CollisionCheckerComp ${catkin_EXPORTED_TARGETS})
-install(TARGETS CollisionCheckerComp RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})

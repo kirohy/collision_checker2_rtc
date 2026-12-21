@@ -1,6 +1,6 @@
 <launch>
   <arg name="CONF_FILE"/>
-  <node pkg="collision_checker_rtc" name="CollisionChecker" type="CollisionCheckerComp" output="screen">
+  <node pkg="collision_checker" name="CollisionChecker" type="CollisionCheckerComp" output="screen">
     <param name="config_file" value="$(arg CONF_FILE)"/>
   </node>
 </launch>
