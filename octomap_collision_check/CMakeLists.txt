@@ -1,49 +1,19 @@
 cmake_minimum_required(VERSION 3.0.2)
 project(octomap_collision_check)
 
-set(CMAKE_BUILD_TYPE Release)
-set(CMAKE_CXX_STANDARD 14)
-
 find_package(catkin REQUIRED COMPONENTS
-  roscpp
-  octomap_msgs
-  octomap_ros
-  moveit_core
-  tf2_ros
-  tf_conversions
-  eigen_conversions
-  collision_checker_msgs
-  jsk_recognition_msgs
-  )
+  roscpp octomap_msgs moveit_core tf tf_conversions eigen_conversions
+  collision_checker_msgs jsk_recognition_msgs std_msgs visualization_msgs urdf)
 find_package(choreonoid REQUIRED)
+find_package(octomap REQUIRED)
+catkin_package()
 
-catkin_package(
-#  INCLUDE_DIRS include
-#  LIBRARIES octomap_collision_check
-#  CATKIN_DEPENDS other_catkin_pkg
-#  DEPENDS system_lib
-)
-
-###########
-## Build ##
-###########
-
-include_directories(
-  # include
-  ${catkin_INCLUDE_DIRS}
-  ${CHOREONOID_INCLUDE_DIRS}
-  )
-
+link_directories(${CHOREONOID_LIBRARY_DIRS})
 add_executable(${PROJECT_NAME} src/octomap_collision_check.cpp)
+set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD ${CHOREONOID_CXX_STANDARD})
+target_include_directories(${PROJECT_NAME} PRIVATE
+  ${catkin_INCLUDE_DIRS} ${CHOREONOID_INCLUDE_DIRS} ${OCTOMAP_INCLUDE_DIRS})
 target_link_libraries(${PROJECT_NAME}
-  ${catkin_LIBRARIES}
-  ${CHOREONOID_BODY_LIBRARIES}
-)
-
-#############
-## Install ##
-#############
-
-install(TARGETS ${PROJECT_NAME}
-  RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
-)
+  ${catkin_LIBRARIES} ${CHOREONOID_BODY_LIBRARIES} ${OCTOMAP_LIBRARIES})
+add_dependencies(${PROJECT_NAME} ${catkin_EXPORTED_TARGETS})
+install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
