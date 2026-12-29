@@ -1,5 +1,6 @@
 #pragma once
-#include <control_types/component.hpp>
+#include <control_types/types.hpp>
+#include <string>
 namespace collision_checker_msgs
 {
   struct CollisionIdl
